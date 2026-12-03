@@ -548,13 +548,13 @@
     .footer-tagline {
       font-size: 0.88rem;
       line-height: 1.7;
-      color: rgba(255,255,255,0.45);
+      color: rgba(255,255,255,0.76);
       font-style: italic;
     }
 
     .impressum-note {
       font-size: 0.75rem;
-      color: rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.72);
       margin-top: 0.5rem;
     }
 
@@ -861,7 +861,7 @@
       font-size: 0.78rem;
       color: var(--text-mid);
       text-align: center;
-      opacity: 0.7;
+      opacity: 1;
     }
 
     /* Modal */
@@ -1040,7 +1040,7 @@
     }
     .testimonial-location {
       font-size: 0.78rem;
-      color: rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.72);
       margin-top: 0.2rem;
     }
 
@@ -1768,7 +1768,7 @@
         const data = await res.json();
         const grid = document.getElementById('reviewsGrid');
         if (data.length === 0) {
-          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:rgba(255,255,255,0.4);font-size:0.9rem;padding:2rem 0">Noch keine Bewertungen vorhanden.</div>';
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:rgba(255,255,255,0.74);font-size:0.9rem;padding:2rem 0">Noch keine Bewertungen vorhanden.</div>';
           return;
         }
         grid.innerHTML = data.map(r => `
@@ -2042,7 +2042,7 @@
       var fp = getDeviceFingerprint();
       var device = await checkDeviceAccess(fp).catch(function() { return null; });
       if (!device) {
-        errEl.innerHTML = 'Geraet nicht registriert.<br><small style="color:#666">Fingerprint: <code style="color:#A8C5A0">' + fp + '</code></small>';
+        errEl.innerHTML = 'Geraet nicht registriert.<br><small style="color:#b8b8b8">Fingerprint: <code style="color:#A8C5A0">' + fp + '</code></small>';
         btn.disabled = false; btn.textContent = 'Einloggen';
         return;
       }
@@ -2077,7 +2077,7 @@
       document.querySelectorAll('.adm-nav-item').forEach(function(b) { b.classList.toggle('active', b.dataset.tab === tab); });
       document.getElementById('adminTabTitle').textContent = TAB_TITLES[tab] || tab;
       document.getElementById('adminTopbarActions').innerHTML = '';
-      document.getElementById('adminContent').innerHTML = '<p style="color:#666;padding:1rem 0">Lade...</p>';
+      document.getElementById('adminContent').innerHTML = '<p style="color:#b8b8b8;padding:1rem 0">Lade...</p>';
       if (tab === 'dashboard') { await adminTabDashboard(); }
       else if (tab === 'reviews') { await adminTabReviews(); }
       else if (tab === 'bookings') { await adminTabBookings(); }
@@ -2120,13 +2120,13 @@
           html += '<span style="color:#f0c040;width:20px">' + star + '*</span>';
           html += '<div style="flex:1;background:#1a1a1a;border-radius:99px;height:8px">';
           html += '<div style="width:' + pct + '%;background:#A8C5A0;border-radius:99px;height:8px"></div></div>';
-          html += '<span style="color:#666;font-size:0.78rem;width:25px">' + count + '</span></div>';
+          html += '<span style="color:#b8b8b8;font-size:0.78rem;width:25px">' + count + '</span></div>';
         });
         html += '</div>';
 
         if (pending > 0) {
           html += '<p class="adm-section-title" style="margin-top:1.5rem">Ausstehende Bewertungen</p>';
-          html += '<div id="dashPendingList"><p style="color:#666">Lade...</p></div>';
+          html += '<div id="dashPendingList"><p style="color:#b8b8b8">Lade...</p></div>';
         }
         box.innerHTML = html;
 
@@ -2138,7 +2138,7 @@
             var phtml = '<div style="display:flex;flex-direction:column;gap:0.6rem">';
             dd.forEach(function(r) { phtml += adminReviewCard(r); });
             phtml += '</div>';
-            pl.innerHTML = dd.length ? phtml : '<p style="color:#666">Keine ausstehenden Bewertungen.</p>';
+            pl.innerHTML = dd.length ? phtml : '<p style="color:#b8b8b8">Keine ausstehenden Bewertungen.</p>';
           }
         }
       } catch(e) {
@@ -2190,14 +2190,14 @@
       var nameS = (r.name || '').replace(/'/g, "&#39;").replace(/"/g, "&quot;");
       var textS = (r.text || '').replace(/'/g, "&#39;").replace(/"/g, "&quot;");
       var textPrev = textS.slice(0, 40);
-      var locStr = r.location ? '<span style="color:#666;font-size:0.78rem"> ' + escapeHtml(r.location) + '</span>' : '';
+      var locStr = r.location ? '<span style="color:#b8b8b8;font-size:0.78rem"> ' + escapeHtml(r.location) + '</span>' : '';
 
       var h = '<div id="adminCard_' + id + '" class="adm-card" style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start">';
       h += '<div style="flex:1;min-width:0">';
       h += '<div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;margin-bottom:0.35rem">';
       h += '<span style="color:#e0e0e0;font-weight:600">' + escapeHtml(r.name) + '</span>';
       h += locStr;
-      h += '<span style="color:#555;font-size:0.75rem">' + date + '</span>';
+      h += '<span style="color:#b0b0b0;font-size:0.75rem">' + date + '</span>';
       h += statusTag;
       h += '</div>';
       h += '<div style="color:#f0c040;margin-bottom:0.35rem">' + stars + '</div>';
@@ -2286,7 +2286,7 @@
           h += '<tr>';
           h += '<td style="color:#e0e0e0">' + (parts[0] || '-') + '</td>';
           h += '<td style="color:#aaa">' + (parts[1] || '-') + '</td>';
-          h += '<td style="color:#666">' + bookedAt + '</td>';
+          h += '<td style="color:#b8b8b8">' + bookedAt + '</td>';
           h += '<td><button class="adm-btn adm-btn-red" onclick="adminDeleteSlot(\'' + b.id + '\',\'' + sk + '\')">Stornieren</button></td>';
           h += '</tr>';
         });
@@ -2321,8 +2321,8 @@
           h += '<tr>';
           h += '<td><span class="adm-tag ' + cls + '">' + escapeHtml(l.action || '') + '</span></td>';
           h += '<td style="color:#aaa;max-width:240px">' + escapeHtml(l.detail || '') + '</td>';
-          h += '<td style="color:#666;font-size:0.8rem">' + escapeHtml(l.device_name || '') + '</td>';
-          h += '<td style="color:#555;font-size:0.78rem;white-space:nowrap">' + new Date(l.created_at).toLocaleString('de-DE') + '</td>';
+          h += '<td style="color:#b8b8b8;font-size:0.8rem">' + escapeHtml(l.device_name || '') + '</td>';
+          h += '<td style="color:#b0b0b0;font-size:0.78rem;white-space:nowrap">' + new Date(l.created_at).toLocaleString('de-DE') + '</td>';
           h += '</tr>';
         });
         h += '</tbody></table></div>';
@@ -2345,24 +2345,24 @@
           h += '<tr>';
           h += '<td><span style="color:#e0e0e0;font-weight:500">' + escapeHtml(d.device_name) + '</span>';
           if (isMe) h += ' <span class="adm-tag adm-tag-green" style="font-size:0.7rem">dieses Geraet</span>';
-          h += '<div style="color:#444;font-size:0.7rem;font-family:monospace;margin-top:0.1rem">' + d.fingerprint + '</div></td>';
+          h += '<div style="color:#aaa;font-size:0.7rem;font-family:monospace;margin-top:0.1rem">' + d.fingerprint + '</div></td>';
           h += '<td><span class="adm-tag ' + (d.role === 'superadmin' ? 'adm-tag-green' : 'adm-tag-blue') + '">' + d.role + '</span></td>';
-          h += '<td style="color:#666;font-size:0.82rem">' + new Date(d.created_at).toLocaleDateString('de-DE') + '</td>';
+          h += '<td style="color:#b8b8b8;font-size:0.82rem">' + new Date(d.created_at).toLocaleDateString('de-DE') + '</td>';
           h += '<td>' + (!isMe ? '<button class="adm-btn adm-btn-red" onclick="adminRemoveDevice(\'' + d.id + '\',\'' + escapeHtml(d.device_name).replace(/'/g,"&#39;") + '\')">Entfernen</button>' : '-') + '</td>';
           h += '</tr>';
         });
         h += '</tbody></table></div>';
         h += '<div class="adm-card">';
         h += '<p class="adm-section-title">Neues Geraet registrieren</p>';
-        h += '<p style="color:#555;font-size:0.82rem;margin-bottom:0.75rem">Das neue Geraet muss einmal versuchen sich einzuloggen. Der Fingerprint erscheint dann in der Fehlermeldung.</p>';
+        h += '<p style="color:#b0b0b0;font-size:0.82rem;margin-bottom:0.75rem">Das neue Geraet muss einmal versuchen sich einzuloggen. Der Fingerprint erscheint dann in der Fehlermeldung.</p>';
         h += '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:flex-end">';
-        h += '<div style="flex:1;min-width:160px"><label style="color:#666;font-size:0.75rem;display:block;margin-bottom:0.25rem">Fingerprint</label><input id="newDeviceFp" class="adm-input" placeholder="dev_abc123..."></div>';
-        h += '<div style="flex:1;min-width:150px"><label style="color:#666;font-size:0.75rem;display:block;margin-bottom:0.25rem">Geraetename</label><input id="newDeviceName" class="adm-input" placeholder="z.B. Johannes iPhone"></div>';
-        h += '<div><label style="color:#666;font-size:0.75rem;display:block;margin-bottom:0.25rem">Rolle</label><select id="newDeviceRole" class="adm-select"><option value="moderator">Moderator</option><option value="superadmin">Superadmin</option></select></div>';
+        h += '<div style="flex:1;min-width:160px"><label style="color:#b8b8b8;font-size:0.75rem;display:block;margin-bottom:0.25rem">Fingerprint</label><input id="newDeviceFp" class="adm-input" placeholder="dev_abc123..."></div>';
+        h += '<div style="flex:1;min-width:150px"><label style="color:#b8b8b8;font-size:0.75rem;display:block;margin-bottom:0.25rem">Geraetename</label><input id="newDeviceName" class="adm-input" placeholder="z.B. Johannes iPhone"></div>';
+        h += '<div><label style="color:#b8b8b8;font-size:0.75rem;display:block;margin-bottom:0.25rem">Rolle</label><select id="newDeviceRole" class="adm-select"><option value="moderator">Moderator</option><option value="superadmin">Superadmin</option></select></div>';
         h += '<button class="adm-btn adm-btn-green" onclick="adminAddDevice()">+ Hinzufuegen</button>';
         h += '</div>';
         h += '<p id="deviceMsg" style="font-size:0.82rem;margin-top:0.5rem;min-height:1.2em"></p>';
-        h += '<p style="color:#333;font-size:0.72rem;margin-top:0.75rem;border-top:1px solid #1a1a1a;padding-top:0.5rem">Dein Fingerprint: <code style="color:#A8C5A0">' + myFp + '</code></p>';
+        h += '<p style="color:#aaa;font-size:0.72rem;margin-top:0.75rem;border-top:1px solid #1a1a1a;padding-top:0.5rem">Dein Fingerprint: <code style="color:#A8C5A0">' + myFp + '</code></p>';
         h += '</div>';
         box.innerHTML = h;
       } catch(e) { box.innerHTML = '<p style="color:#f4a261">Fehler: ' + e.message + '</p>'; }
@@ -2398,14 +2398,14 @@
       var box = document.getElementById('adminContent');
       box.innerHTML = '<div class="adm-card" style="margin-bottom:1rem">'
         + '<p class="adm-section-title">Passwoerter aendern</p>'
-        + '<p style="color:#555;font-size:0.82rem;margin-bottom:1rem">Passwoerter sind in der HTML-Datei gespeichert. Nach der Aenderung Datei neu hochladen.</p>'
+        + '<p style="color:#b0b0b0;font-size:0.82rem;margin-bottom:1rem">Passwoerter sind in der HTML-Datei gespeichert. Nach der Aenderung Datei neu hochladen.</p>'
         + '<div style="display:grid;gap:0.75rem">'
-        + '<div><label style="color:#888;font-size:0.82rem;display:block;margin-bottom:0.25rem">Superadmin</label>'
+        + '<div><label style="color:#c0c0c0;font-size:0.82rem;display:block;margin-bottom:0.25rem">Superadmin</label>'
         + '<div style="display:flex;gap:0.5rem;flex-wrap:wrap">'
         + '<input id="newPwSuper" class="adm-input" type="password" placeholder="Neues Passwort" style="flex:1;min-width:140px">'
         + '<input id="newPwSuperC" class="adm-input" type="password" placeholder="Bestaetigen" style="flex:1;min-width:140px">'
         + '</div></div>'
-        + '<div><label style="color:#888;font-size:0.82rem;display:block;margin-bottom:0.25rem">Moderator</label>'
+        + '<div><label style="color:#c0c0c0;font-size:0.82rem;display:block;margin-bottom:0.25rem">Moderator</label>'
         + '<div style="display:flex;gap:0.5rem;flex-wrap:wrap">'
         + '<input id="newPwMod" class="adm-input" type="password" placeholder="Neues Passwort" style="flex:1;min-width:140px">'
         + '<input id="newPwModC" class="adm-input" type="password" placeholder="Bestaetigen" style="flex:1;min-width:140px">'
@@ -2457,8 +2457,8 @@
     .adm-sidebar { width:220px;min-width:220px;background:#111;border-right:1px solid #222;display:flex;flex-direction:column;padding:1.5rem 0;flex-shrink:0; }
     .adm-logo { padding:0 1.25rem 1.5rem;border-bottom:1px solid #222;margin-bottom:1rem; }
     .adm-logo h3 { color:#A8C5A0;font-size:1rem;margin:0;font-family:'DM Sans',sans-serif; }
-    .adm-logo p  { color:#555;font-size:0.75rem;margin:0.2rem 0 0; }
-    .adm-nav-item { display:flex;align-items:center;gap:0.6rem;padding:0.65rem 1.25rem;cursor:pointer;color:#888;font-size:0.88rem;font-family:'DM Sans',sans-serif;border:none;background:none;width:100%;text-align:left;transition:all 0.15s;border-left:3px solid transparent; }
+    .adm-logo p  { color:#b0b0b0;font-size:0.75rem;margin:0.2rem 0 0; }
+    .adm-nav-item { display:flex;align-items:center;gap:0.6rem;padding:0.65rem 1.25rem;cursor:pointer;color:#c0c0c0;font-size:0.88rem;font-family:'DM Sans',sans-serif;border:none;background:none;width:100%;text-align:left;transition:all 0.15s;border-left:3px solid transparent; }
     .adm-nav-item:hover { background:#1a1a1a;color:#ccc; }
     .adm-nav-item.active { background:#1a2a1a;color:#A8C5A0;border-left-color:#A8C5A0; }
     .adm-badge { margin-left:auto;background:#f4a261;color:#1a1a1a;border-radius:99px;font-size:0.7rem;font-weight:700;padding:0.1rem 0.45rem;display:none; }
@@ -2472,7 +2472,7 @@
     .adm-stat-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.6rem;margin-bottom:1.5rem; }
     .adm-stat { background:#111;border:1px solid #222;border-radius:0.75rem;padding:0.9rem 1rem; }
     .adm-stat .val { font-size:1.8rem;font-weight:700;color:#A8C5A0;font-family:'DM Sans',sans-serif;line-height:1; }
-    .adm-stat .lbl { font-size:0.75rem;color:#555;margin-top:0.3rem; }
+    .adm-stat .lbl { font-size:0.75rem;color:#b0b0b0;margin-top:0.3rem; }
     .adm-btn { border:none;border-radius:0.4rem;padding:0.4rem 0.8rem;cursor:pointer;font-size:0.82rem;font-family:'DM Sans',sans-serif;font-weight:500; }
     .adm-btn-green  { background:#A8C5A0;color:#1a1a1a; }
     .adm-btn-orange { background:#2a1e00;color:#f4a261;border:1px solid #3a2e10; }
@@ -2482,7 +2482,7 @@
     .adm-input:focus { outline:none;border-color:#A8C5A0; }
     .adm-select { padding:0.5rem 0.75rem;border-radius:0.4rem;border:1px solid #2a2a2a;background:#0d0d0d;color:#e0e0e0;font-family:'DM Sans',sans-serif;font-size:0.85rem; }
     .adm-table { width:100%;border-collapse:collapse;font-size:0.85rem;font-family:'DM Sans',sans-serif; }
-    .adm-table th { color:#555;font-weight:500;text-align:left;padding:0.5rem 0.75rem;border-bottom:1px solid #1a1a1a;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em; }
+    .adm-table th { color:#b0b0b0;font-weight:500;text-align:left;padding:0.5rem 0.75rem;border-bottom:1px solid #1a1a1a;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em; }
     .adm-table td { padding:0.6rem 0.75rem;border-bottom:1px solid #161616;color:#ccc;vertical-align:middle; }
     .adm-table tr:last-child td { border-bottom:none; }
     .adm-table tr:hover td { background:#0a0a0a; }
@@ -2491,8 +2491,8 @@
     .adm-tag-orange { background:#2a1500;color:#f4a261; }
     .adm-tag-blue   { background:#001525;color:#7ec8e3; }
     .adm-tag-red    { background:#200505;color:#e05c5c; }
-    .adm-empty { text-align:center;padding:3rem 1rem;color:#333;font-family:'DM Sans',sans-serif;font-size:0.9rem; }
-    .adm-section-title { color:#666;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 0.75rem;font-family:'DM Sans',sans-serif; }
+    .adm-empty { text-align:center;padding:3rem 1rem;color:#aaa;font-family:'DM Sans',sans-serif;font-size:0.9rem; }
+    .adm-section-title { color:#b8b8b8;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;margin:0 0 0.75rem;font-family:'DM Sans',sans-serif; }
     @media(max-width:620px){
       #adminInner { flex-direction:column !important; }
       .adm-sidebar { width:100% !important;min-width:0 !important;flex-direction:row !important;overflow-x:auto;padding:0.4rem !important;border-right:none !important;border-bottom:1px solid #222; }
@@ -2501,6 +2501,41 @@
       .adm-nav-item.active { border-bottom-color:#A8C5A0 !important;background:none !important; }
       #adminDashboard { height:auto !important; }
     }
+  
+    /* ACCESSIBILITY / CONTRAST REFINEMENT */
+    body { font-size: 16px; }
+    p, li { text-wrap: pretty; }
+    a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    input::placeholder, textarea::placeholder { color: #68756a; opacity: 1; }
+    .section-label, .hero-tag, .intro-label, .time-slots h4 { font-weight: 600; }
+    .service-card p, .problems-intro, .symptom-list li, .why p,
+    .benefit p, .service-info p, .booking-note { font-weight: 400; }
+    .booking-note { opacity: 1; }
+    .cal-day.other-month, .cal-day.past { color: #7a806f; }
+    .slot-btn.booked { color: #76644f; }
+    .adm-logo p, .adm-stat .lbl, .adm-table th, .adm-empty,
+    .adm-section-title { color: #b8b8b8 !important; }
+    .adm-nav-item { color: #c0c0c0; }
+    .adm-nav-item:hover { color: #fff; }
+    .adm-input::placeholder { color: #a0a0a0; opacity: 1; }
+    .adm-btn:focus-visible, .adm-input:focus-visible, .adm-select:focus-visible {
+      outline: 3px solid #A8C5A0;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
   </style>
 
   <div id="adminOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.96);z-index:9999">
@@ -2510,7 +2545,7 @@
         <div style="text-align:center;margin-bottom:2rem">
           <div style="font-size:2.5rem;margin-bottom:0.5rem">&#128274;</div>
           <h2 style="color:#A8C5A0;font-size:1.25rem;margin:0 0 0.3rem">Admin-Zugang</h2>
-          <p style="color:#444;font-size:0.8rem;margin:0">Nur registrierte Geraete haben Zugang</p>
+          <p style="color:#aaa;font-size:0.8rem;margin:0">Nur registrierte Geraete haben Zugang</p>
         </div>
         <input id="adminPw" type="password" placeholder="Passwort"
           style="width:100%;padding:0.75rem 1rem;border-radius:0.5rem;border:1px solid #2a2a2a;background:#0d0d0d;color:#fff;font-size:0.95rem;margin-bottom:0.75rem;font-family:'DM Sans',sans-serif"
@@ -2520,7 +2555,7 @@
           Einloggen
         </button>
         <p id="adminLoginErr" style="color:#f4a261;margin-top:0.75rem;font-size:0.82rem;min-height:1.4em;text-align:center;line-height:1.4"></p>
-        <button onclick="closeAdmin()" style="display:block;width:100%;margin-top:0.25rem;background:none;border:none;color:#333;cursor:pointer;font-size:0.8rem;text-decoration:underline;font-family:'DM Sans',sans-serif">Abbrechen</button>
+        <button onclick="closeAdmin()" style="display:block;width:100%;margin-top:0.25rem;background:none;border:none;color:#aaa;cursor:pointer;font-size:0.8rem;text-decoration:underline;font-family:'DM Sans',sans-serif">Abbrechen</button>
       </div>
     </div>
 
@@ -2544,9 +2579,9 @@
           <div style="flex:1"></div>
           <div class="adm-role-box" style="margin-bottom:0.75rem">
             <p id="adminRoleBadge" style="color:#A8C5A0;font-size:0.82rem;font-weight:600;margin:0;font-family:'DM Sans',sans-serif"></p>
-            <p style="color:#444;font-size:0.72rem;margin:0.15rem 0 0;font-family:'DM Sans',sans-serif">Eingeloggt</p>
+            <p style="color:#aaa;font-size:0.72rem;margin:0.15rem 0 0;font-family:'DM Sans',sans-serif">Eingeloggt</p>
           </div>
-          <button onclick="closeAdmin()" style="margin:0 1rem 1rem;background:#1a1a1a;border:1px solid #222;color:#555;border-radius:0.4rem;padding:0.45rem;cursor:pointer;font-size:0.82rem;font-family:'DM Sans',sans-serif">
+          <button onclick="closeAdmin()" style="margin:0 1rem 1rem;background:#1a1a1a;border:1px solid #222;color:#b0b0b0;border-radius:0.4rem;padding:0.45rem;cursor:pointer;font-size:0.82rem;font-family:'DM Sans',sans-serif">
             Schliessen
           </button>
         </div>
@@ -2557,7 +2592,7 @@
             <div id="adminTopbarActions"></div>
           </div>
           <div class="adm-content" id="adminContent">
-            <p style="color:#555;font-family:'DM Sans',sans-serif">Lade...</p>
+            <p style="color:#b0b0b0;font-family:'DM Sans',sans-serif">Lade...</p>
           </div>
         </div>
 
